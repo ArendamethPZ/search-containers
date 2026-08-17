@@ -1,0 +1,51 @@
+version=1
+id=2946364542
+title=Search Containers
+description=[h1]Description[/h1]
+description=Tired of scrolling through a container with loads of items, searching for that one item you need? This mod will add a neat search field to the container. Simply type the item name you're looking for, or a part of its name, and the container's items will be sorted according to all matching items with your search term.
+description=
+description=[h1]Compatibility[/h1]
+description=[list]
+description=    [*][b]Other Mods[/b]
+description=        [list]
+description=            [*]Compatible with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3046977423]Flat UI Revamp[/url]
+description=            [*]No known incompatibilities with other mods
+description=        [/list]
+description=    [*][b]Game Version[/b] - Tested and works on 41.78.16+. Not tested on earlier versions.
+description=    [*][b]Multiplayer[/b] - Not tested in multiplayer
+description=    [*][b]Pre-existing saves[/b] - Can be added to your pre-existing save.
+description=[/list]
+description=
+description=[h1]Known Bugs/Issues[/h1]
+description=[list]
+description=    [*] None at the moment
+description=[/list]
+description=
+description=[h1]Translations[/h1]
+description=The mod is currently only available in English.
+description=
+description=If you'd like to translate this mod to your local language, head to [b][url=https://steamcommunity.com/workshop/filedetails/discussion/2946364542/3821906878977892029/]this discussion[/url][/b]
+description=Not sure where to start? Check out [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3006690572]this guide[/url][/b]
+description=
+description=[h1]Links[/h1]
+description=[url=https://discord.gg/ekaZW6jD3E][img]https://i.ibb.co/rF4BGFb/discord-Button.png[/img][/url] - Join us on Discord
+description=[url=https://ko-fi.com/arendameth][img]https://i.ibb.co/f43JTJc/button.png[/img][/url] - I love Coffee. Perhaps you'll consider buying me one?
+description=
+description=[h1]Feedback[/h1]
+description=Whether it is a suggestion, feedback, or something else you've got on mind, it'd be hugely appreciated!
+description=
+description=[img]https://i.ibb.co/Y2qkMXV/Rate-Fav.gif[/img]
+description=
+description=[h1]Check out my other mods![/h1]
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2867163008][img]https://i.ibb.co/jgKmCxg/EHAN-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2869043793][img]https://i.ibb.co/XDGMQ1T/BJ-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2871038554][img]https://i.ibb.co/1TVxdnV/BIT-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3000924731][img]https://i.ibb.co/1vd7kVF/IM-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3009137218\][img]https://i.ibb.co/Sy7mZXr/FRGSH-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3048123717][img]https://i.ibb.co/pjNyXFb/RK.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3055029361][img]https://i.ibb.co/c3hrfqT/WS-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3147901259][img]https://i.ibb.co/brsvdq9/CKR-PRV.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3263315650][img]https://i.ibb.co/6NF03Yw/blacklist.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3309467743][img]https://i.ibb.co/6HhfSHh/Cannibalism.png[/img][/url] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3352281512][img]https://i.ibb.co/qn6Yyf3/CT-PRV.png[/img][/url]
+description=
+description=[h1]Credits[/h1]
+description=[quote]This mod's permissions fall under TIS's policy [url=https://theindiestone.com/forums/index.php?/topic/2530-mod-permissions/#comment-36478]Ask for permission[/url]
+description=
+description=This mod can only be added to and extended with the express permission from the original creator. Having received permission, credit must be given to the original creator, both within the files of the mod and wherever the mod roams online.
+description=
+description=If no permission is received you may not alter the mod, and it must be treated as a mod that is 'On Lockdown'.
+description=
+description=The only exception is that servers may freely include this mod in their modpacks, with the freedom to alter it or make modifications as they see fit, as long as credits are properly given to the original creator.[/quote]
+tags=Build 41;Build 42;Interface
+visibility=public
