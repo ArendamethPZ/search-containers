@@ -1,3 +1,0 @@
-ContextMenu_EN = {
-	ContextMenu_searchTip = "Type a search term to sort items based on relevance.",
-}

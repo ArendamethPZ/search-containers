@@ -14,9 +14,9 @@ function SearchContainers.stringSimilarity(a, b)
     local intersection = 0
     local j = 1
     for i = 1, min_len do
-        local c = a:sub(i, i)
+        local c = a:byte(i)
         while j <= m do
-            if b:sub(j, j) == c then
+            if b:byte(j) == c then
                 intersection = intersection + 1
                 j = j + 1
                 break
@@ -33,12 +33,16 @@ function SearchContainers.sortByStringMatch(items, searchString)
     local matchingItems = {}
     local nonMatchingItems = {}
 
+    local lowerSearch = string.lower(searchString)
+    local scores = {} -- cache similarity scores so the sort comparator doesn't recompute them
+
     -- Loop through the items and add them to matching or non-matching table
     for _, item in ipairs(items) do
-        local name = string.lower(item:getName())                   -- convert name to lowercase for case-insensitive comparison
-        local match = string.find(name, string.lower(searchString)) -- check for partial match
+        local name = string.lower(item:getName())    -- convert name to lowercase for case-insensitive comparison
+        local match = string.find(name, lowerSearch) -- check for partial match
         if match then
             table.insert(matchingItems, item)
+            scores[item] = SearchContainers.stringSimilarity(lowerSearch, name) or 0
         else
             table.insert(nonMatchingItems, item)
         end
@@ -46,9 +50,8 @@ function SearchContainers.sortByStringMatch(items, searchString)
 
     -- Sort the matchingItems table based on how closely the item's name matches the search string
     table.sort(matchingItems, function(a, b)
-        -- Calculate the similarity score for each item's name compared to the search string
-        local scoreA = SearchContainers.stringSimilarity(string.lower(searchString), string.lower(a:getName())) or 0
-        local scoreB = SearchContainers.stringSimilarity(string.lower(searchString), string.lower(b:getName())) or 0
+        local scoreA = scores[a] or 0
+        local scoreB = scores[b] or 0
 
         -- Sort the items in descending order based on their similarity score
         if scoreA == scoreB then
