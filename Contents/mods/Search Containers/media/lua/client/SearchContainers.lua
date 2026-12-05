@@ -48,6 +48,25 @@ function ISInventoryPage:createChildren()
 end
 
 if isFlatUI then require('SUI/SUI_ISInventoryPage') end
+
+-- A page that never created one of these buttons (e.g. toggleStove, removeAll, lootAll) doesn't get nil for it:
+-- the lookup falls through to the ISInventoryPage method of the same name, which is a function, not a UI element.
+local function isUIElement(element)
+    return type(element) == "table"
+end
+
+local function isVisibleElement(element)
+    return isUIElement(element) and element:getIsVisible()
+end
+
+-- X position just right of the loot all button, or a fixed fallback when the page has none.
+local function afterLootAll(page, gap)
+    if isUIElement(page.lootAll) then
+        return page.lootAll:getRight() + gap
+    end
+    return 64
+end
+
 local originalPrerender = ISInventoryPage.prerender
 function ISInventoryPage:prerender()
     originalPrerender(self)
@@ -58,40 +77,40 @@ function ISInventoryPage:prerender()
         local visibleButtons = {}
 
         -- Turn on button for stove
-        if self.toggleStove:getIsVisible() then
+        if isVisibleElement(self.toggleStove) then
             table.insert(visibleButtons, self.toggleStove)
         end
 
         -- Remove all button for trash bins
-        if self.removeAll:getIsVisible() then
+        if isVisibleElement(self.removeAll) then
             table.insert(visibleButtons, self.removeAll)
         end
 
         -- NFQualityOfLife mod
-        if self.dropAllBtn and self.dropAllBtn:getIsVisible() then
+        if isVisibleElement(self.dropAllBtn) then
             table.insert(visibleButtons, self.dropAllBtn)
         end
 
-        if self.washBtn and self.washBtn:getIsVisible() then
+        if isVisibleElement(self.washBtn) then
             table.insert(visibleButtons, self.washBtn)
         end
 
         -- Auto Loot Mod
-        if self.stackItemsButtonIcon and self.stackItemsButtonIcon:getIsVisible() then
+        if isVisibleElement(self.stackItemsButtonIcon) then
             table.insert(visibleButtons, self.stackItemsButtonIcon)
         end
 
         -- Easy Drop'n'Loot mod
-        if self.KAlootAllCompulsively and self.KAlootAllCompulsively:getIsVisible() then
+        if isVisibleElement(self.KAlootAllCompulsively) then
             table.insert(visibleButtons, self.KAlootAllCompulsively)
         end
 
         --Elgin's Street Sweeper mod
-        if self.autoRemoveBtn and self.autoRemoveBtn:getIsVisible() then
+        if isVisibleElement(self.autoRemoveBtn) then
             table.insert(visibleButtons, self.autoRemoveBtn)
         end
 
-        local x = self.lootAll:getRight() + 16
+        local x = afterLootAll(self, 16)
         for _, button in ipairs(visibleButtons) do
             local right = button:getRight()
             if right > x then
@@ -108,15 +127,7 @@ function ISInventoryPage:prerender()
         self.searchField:setVisible(true)
         self.searchField:setX(x)
     elseif self.title and self.inventory:getType() == "floor" then
-        local x = nil
-
-        if self.stackItemsButtonIcon then
-            if self.stackItemsButtonIcon:getIsVisible() then
-                x = self.lootAll:getRight() + 20
-            end
-        else
-            x = self.lootAll:getRight() + 16
-        end
+        local x = afterLootAll(self, isVisibleElement(self.stackItemsButtonIcon) and 20 or 16)
 
         self.searchField:setVisible(true)
         self.searchField:setX(x)
@@ -125,11 +136,11 @@ function ISInventoryPage:prerender()
         local visibleButtons = {}
 
         -- NFQualityOfLife mod
-        if self.dropAllBtn and self.dropAllBtn:getIsVisible() then
+        if isVisibleElement(self.dropAllBtn) then
             table.insert(visibleButtons, self.dropAllBtn)
         end
 
-        local x = self.lootAll:getRight() + 16
+        local x = afterLootAll(self, 16)
         for _, button in ipairs(visibleButtons) do
             local right = button:getRight()
             if right > x then

@@ -65,39 +65,10 @@ function ISInventoryPage:prerender()
     originalPrerender(self)
 
     -- Check if the conditions for the search are still met
-    if self.title and self.inventory:getParent() and not self.onCharacter or (self.title and not self.onCharacter) then
+    if self.title and not self.onCharacter then
         self.searchField:setVisible(true)
         self.searchField:setX(64)
-    elseif self.title and self.inventory:getParent() and self.onCharacter then
-        local x = getTextManager():MeasureStringX(UIFont.Small, self.title) + 60
-
-        self.searchField:setVisible(true)
-        self.searchField:setX(x)
-    elseif self.title and self.inventory:getType() == "floor" then
-        local x = nil
-
-        if self.stackItemsButtonIcon then
-            if self.stackItemsButtonIcon:getIsVisible() then
-                x = self.lootAll:getRight() + 20
-            end
-        else
-            x = self.lootAll:getRight() + 16
-        end
-
-        self.searchField:setVisible(true)
-        self.searchField:setX(x)
-    elseif self.title and self.inventory:getType():sub(1, #"Bag") and not self.onCharacter then
-        -- Define a table to hold all visible buttons
-        local visibleButtons = {}
-
-        -- NFQualityOfLife mod
-        if self.dropAllBtn and self.dropAllBtn:getIsVisible() then
-            table.insert(visibleButtons, self.dropAllBtn)
-        end
-
-        self.searchField:setVisible(true)
-        self.searchField:setX(32)
-    elseif self.title and self.inventory:getType():sub(1, #"Bag") and self.onCharacter then
+    elseif self.title and self.onCharacter then
         local x = getTextManager():MeasureStringX(UIFont.Small, self.title) + 60
 
         self.searchField:setVisible(true)
