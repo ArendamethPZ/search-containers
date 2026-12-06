@@ -60,19 +60,59 @@ function ISInventoryPage:createChildren()
 end
 
 if isFlatUI then require('SUI/SUI_ISInventoryPage') end
+
+local MAX_FIELD_WIDTH = 100
+local MIN_FIELD_WIDTH = 40
+local FIELD_GAP = 10
+
+-- Fits the search field into the free space of the title bar. Player pages draw the container name
+-- left-aligned after the info button; loot pages draw it right-aligned, ending before the weight label.
+local function placeSearchField(page)
+    local field = page.searchField
+    local textManager = getTextManager()
+    local titleWidth = textManager:MeasureStringX(UIFont.Small, page.title)
+    local weightWidth = textManager:MeasureStringX(UIFont.Small, "9999.99 / 9999") + 30
+    local titleRight = page.width - 20 - weightWidth -- right edge of the loot page title, and the weight label's limit
+
+    local x
+    local rightLimit
+    if page.onCharacter then
+        x = page.infoButton:getRight() + (5 - getCore():getOptionFontSizeReal()) * 2 + titleWidth + FIELD_GAP
+        rightLimit = titleRight
+    else
+        local leftLimit = page.infoButton:getRight()
+
+        -- Vanilla keeps this "Take All" title bar button hidden, but move out of its way if anything shows it.
+        if type(page.lootAll) == "table" and page.lootAll:getIsVisible() then
+            leftLimit = math.max(leftLimit, page.lootAll:getRight())
+        end
+
+        x = math.max(64, leftLimit + FIELD_GAP)
+        rightLimit = titleRight - titleWidth - FIELD_GAP
+    end
+
+    local width = math.min(MAX_FIELD_WIDTH, rightLimit - x)
+    if width < MIN_FIELD_WIDTH then
+        -- No room: hide it, unless a search is active (then keep it so it can still be cleared).
+        if field:getInternalText() == "" then
+            field:setVisible(false)
+            return
+        end
+        width = MIN_FIELD_WIDTH
+    end
+
+    field:setVisible(true)
+    field:setX(x)
+    field:setWidth(width)
+end
+
 local originalPrerender = ISInventoryPage.prerender
 function ISInventoryPage:prerender()
     originalPrerender(self)
 
     -- Check if the conditions for the search are still met
-    if self.title and not self.onCharacter then
-        self.searchField:setVisible(true)
-        self.searchField:setX(64)
-    elseif self.title and self.onCharacter then
-        local x = getTextManager():MeasureStringX(UIFont.Small, self.title) + 60
-
-        self.searchField:setVisible(true)
-        self.searchField:setX(x)
+    if self.title then
+        placeSearchField(self)
     else
         -- if conditions not applicable, hide the field
         self.searchField:setVisible(false)
@@ -84,20 +124,21 @@ function ISInventoryPage:render()
     originalRender(self)
 
     if self.searchField:isVisible() then
+        -- The icon sits at the field's right edge, so it follows the field's width.
+        local x = self.searchField:getWidth() - 15
+
         if self.searchField:getInternalText() ~= "" then
             -- Something is typed in - show the clear button instead of the search icon.
+            self.searchClearBtn:setX(x)
             self.searchClearBtn:setVisible(true)
         else
             self.searchClearBtn:setVisible(false)
 
-            local x
             local y
 
             if isFlatUI then
-                x = 85
                 y = 3
             else
-                x = 85
                 y = 7
             end
             self.searchField:drawTexture(getTexture("media/ui/search_icon.png"), x, y, 1, 1, 1, 1)
